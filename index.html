@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Performance Analyzer</title>
+<link rel="icon" href="./assets/logo.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="./assets/logo.png" alt="" width="36" height="36"><span>Math Performance Analyzer</span></div>
+  <nav aria-label="Main">
+    <a href="#dashboard">Dashboard</a><a href="#add">Add Assessment</a>
+    <a href="#history">History</a><a href="#analytics">Analytics</a>
+  </nav>
+</aside>
+<main>
+  <section id="dashboard">
+    <h1>Dashboard</h1>
+    <div id="metrics" class="metrics"></div>
+    <div class="grid">
+      <article><h2>Average by subject</h2><div class="chart"><canvas id="subjectChart"></canvas></div></article>
+      <article><h2>Performance over time</h2><div class="chart"><canvas id="trendChart"></canvas></div></article>
+    </div>
+    <article><h2>Recent assessments</h2><div class="scroll" id="recent"></div></article>
+  </section>
+
+  <section id="add">
+    <h1 id="formTitle">Add Assessment</h1>
+    <article>
+      <form id="form" novalidate>
+        <label>Date<input type="date" name="date" required></label>
+        <label>Type<select name="type"></select></label>
+        <label>Subject<input name="subject" list="subjects" maxlength="60" required></label>
+        <label>Topic or lesson<input name="topic" maxlength="80" required></label>
+        <label>Score obtained<input type="number" name="score" min="0" step="any" required></label>
+        <label>Total possible score<input type="number" name="total" min="0" step="any" required></label>
+        <label>Grading base<select id="basePreset"><option value="0">None (raw)</option><option value="40">40-based</option><option value="50">50-based</option><option value="60">60-based</option><option value="custom">Custom</option></select></label>
+        <label>Base value (0 to 99)<input type="number" name="base" min="0" max="99" value="0"></label>
+        <output id="preview"></output>
+        <div class="actions"><button>Save assessment</button><button type="button" id="cancel" class="ghost">Clear</button></div>
+      </form>
+      <datalist id="subjects"></datalist>
+    </article>
+  </section>
+
+  <section id="history">
+    <h1>Assessment History</h1>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search subject or topic" aria-label="Search">
+      <select id="filterSubject" aria-label="Filter by subject"></select>
+      <select id="filterType" aria-label="Filter by type"></select>
+      <select id="sort" aria-label="Sort by date"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
+      <button id="export" class="ghost">Export CSV</button>
+      <label class="button ghost">Import CSV<input type="file" id="import" accept=".csv" hidden></label>
+    </div>
+    <article><div class="scroll" id="table"></div></article>
+    <p class="note">Data is saved only in this browser on this device and does not sync. Clearing site data erases it, so export a CSV backup regularly.</p>
+  </section>
+
+  <section id="analytics">
+    <h1>Performance Analytics</h1>
+    <div id="extremes" class="metrics"></div>
+    <div class="grid">
+      <article><h2>Average by topic</h2><div class="chart"><canvas id="topicChart"></canvas></div></article>
+      <article><h2>Assessments per subject</h2><div class="chart"><canvas id="countChart"></canvas></div></article>
+      <article><h2>Score distribution</h2><div class="chart"><canvas id="distChart"></canvas></div></article>
+      <article><h2>Trend</h2><div class="chart"><canvas id="trendChart2"></canvas></div></article>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>
