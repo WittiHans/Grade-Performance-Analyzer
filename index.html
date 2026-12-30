@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade Performance Analyzer</title>
+<link rel="icon" href="./assets/logo.png"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<aside>
+  <strong><img src="./assets/logo.png" alt="" width="28" height="28"> Grade Performance Analyzer</strong>
+  <label>Class<select id="classPick"></select></label>
+  <nav><a href="#dashboard">Dashboard</a><a href="#setup">Classes and subjects</a><a href="#assess">Assessments</a><a href="#grades">Grades</a><a href="#settings">Settings</a></nav>
+</aside>
+<main id="view"></main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="./grading.js"></script><script src="./script.js"></script>
+</body>
+</html>
